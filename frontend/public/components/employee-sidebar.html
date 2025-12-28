@@ -1,0 +1,41 @@
+<div class="sidebar">
+    <div class="sidebar-header">
+        <h2>Fleet Manager</h2>
+        <p>Employee Portal</p>
+    </div>
+    <ul class="nav-menu">
+        <a href="/employee-dashboard.html" class="nav-item" data-page="dashboard">
+            <span class="nav-icon">■</span>
+            <span>Dashboard</span>
+        </a>
+        <a href="/employee-trips.html" class="nav-item" data-page="trips">
+            <span class="nav-icon">▶</span>
+            <span>My Trips</span>
+        </a>
+        <a href="/employee-fuel.html" class="nav-item" data-page="fuel">
+            <span class="nav-icon">▶</span>
+            <span>Fuel Logs</span>
+        </a>
+        <a href="/employee-vehicle.html" class="nav-item" data-page="vehicle">
+            <span class="nav-icon">▶</span>
+            <span>My Vehicle</span>
+        </a>
+    </ul>
+</div>
+
+<script>
+    // Highlight active page
+    const currentPage = window.location.pathname.split('/').pop().replace('.html', '');
+    const pageMap = {
+        'employee-dashboard': 'dashboard',
+        'employee-trips': 'trips',
+        'employee-fuel': 'fuel',
+        'employee-vehicle': 'vehicle'
+    };
+    
+    const activePage = pageMap[currentPage] || 'dashboard';
+    const activeItem = document.querySelector(`.nav-item[data-page="${activePage}"]`);
+    if (activeItem) {
+        activeItem.classList.add('active');
+    }
+</script>
